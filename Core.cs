@@ -4,7 +4,7 @@ using Il2CppTLD.Gameplay;
 using System;
 using System.Linq;
 
-[assembly: MelonInfo(typeof(FireImprovementsMod.Core), "FireImprovementsMod", "1.2.5", "NnicolaeN")]
+[assembly: MelonInfo(typeof(FireImprovementsMod.Core), "FireImprovementsMod", "1.2.6", "NnicolaeN")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonColor(255, 255, 120, 20)]  // orange — fire colour
 
@@ -12,7 +12,7 @@ namespace FireImprovementsMod
 {
     internal sealed class Core : MelonMod
     {
-        public const string Version = "1.2.5";
+        public const string Version = "1.2.6";
         internal static MelonLogger.Instance Logger;
 
         /// <summary>True if the Skill-Adjustment mod is loaded alongside ours.</summary>
@@ -28,7 +28,7 @@ namespace FireImprovementsMod
                 .Any(m => m.Info.Name == "Skill-Adjustment");
 
             Logger.Msg(System.ConsoleColor.Yellow, "╔══════════════════════════════════════════╗");
-            Logger.Msg(System.ConsoleColor.Yellow, "║      Fire Improvements Mod  v1.2.5      ║");
+            Logger.Msg(System.ConsoleColor.Yellow, "║      Fire Improvements Mod  v1.2.6      ║");
             Logger.Msg(System.ConsoleColor.Yellow, "╚══════════════════════════════════════════╝");
             Logger.Msg($"  Fuel burn multiplier  : x{Settings.instance.burnDurationMultiplier}");
             Logger.Msg($"  Max fire duration     : {Settings.instance.maxFireDurationHours}h (vanilla ~12h)");
@@ -48,6 +48,7 @@ namespace FireImprovementsMod
                     "    * Burn duration multiplier (x" + Settings.instance.burnDurationMultiplier +
                     ") multiplies on top of Skill-Adjustment duration bonuses.");
             }
+
         }
 
         /// <summary>
@@ -64,7 +65,29 @@ namespace FireImprovementsMod
             s_baseIndoorWarmth   = float.NaN;
             s_baseOutdoorWarmth  = float.NaN;
             s_baseMaxFireDuration = -1;
+            // Attempt immediate apply; if FireManager isn't ready yet, OnUpdate will retry.
+            bool fmReady = GameManager.GetFireManagerComponent() != null;
+            s_needsRetryApply = !fmReady;
 
+            ApplyFireManagerWarmth();
+            ApplyMaxFireDuration();
+        }
+
+        // Flag: FireManager wasn't available on scene init — retry each Update until it is.
+        private static bool s_needsRetryApply = false;
+
+        public override void OnUpdate()
+        {
+            if (!s_needsRetryApply)
+                return;
+
+            // FireManager may not exist immediately after scene load — keep retrying.
+            var fm = GameManager.GetFireManagerComponent();
+            if (fm == null)
+                return;
+
+            // FireManager is now available; apply and stop retrying.
+            s_needsRetryApply = false;
             ApplyFireManagerWarmth();
             ApplyMaxFireDuration();
         }
@@ -156,14 +179,20 @@ namespace FireImprovementsMod
             }
         }
 
-        // Playable scenes use the game mode as a suffix, e.g.:
-        //   "ChurchB_SANDBOX", "MysteryLake_SANDBOX", "WintermuteEp1_STORY"
-        // Do NOT use StartsWith — the mode token is at the end, not the start.
+        // Exclude main-menu and loading screens only; apply to every other scene.
+        // Outdoor/interior scenes like "CoastalHouseB" have no mode suffix but are
+        // fully playable — a whitelist of suffixes missed them entirely.
         private static bool IsPlayableScene(string name)
         {
-            return name.Contains("SANDBOX")
-                || name.Contains("WINTERMUTE")
-                || name.Contains("STORY");
+            if (string.IsNullOrEmpty(name))
+                return false;
+
+            // Non-gameplay scenes: main menu, boot, credits, DLC entry points.
+            return !name.Contains("MainMenu")
+                && !name.Contains("Boot")
+                && !name.Contains("Credits")
+                && !name.Contains("Empty")
+                && !name.Contains("Logotype");
         }
     }
 }
