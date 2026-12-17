@@ -97,11 +97,11 @@ namespace FireImprovementsMod
                 ["FI.INDOOR_WARMTH"]  = "Indoor Warmth Bonus (\u00b0C)",
                 ["FI.OUTDOOR_WARMTH"] = "Outdoor Warmth Bonus (\u00b0C)",
                 ["FI.DESC_DURATION_MULT"]  = "Fuel burn time multiplier.\n1.0 = no change | 1.5 = 50% longer | 2.0 = twice as long.\nAffects all fuel: wood, coal, accelerant.",
-                ["FI.DESC_MAX_DURATION"]   = "Maximum possible fire burn time in hours.\n12 = vanilla | 24 = one day | 72 = three days | 200 = eight days.",
+                ["FI.DESC_MAX_DURATION"]   = "Maximum possible fire burn time in hours.\n0 / 12 = vanilla | 24 = one day | 72 = three days | 200 = eight days.",
                 ["FI.DESC_WIND_RESIST"]    = "Chance (%) that wind does NOT blow out the fire.\n0 = no protection | 50 = half as often | 100 = never.",
                 ["FI.DESC_START_BONUS"]    = "Flat bonus added to fire start success chance.\n0 = no change | 15 = +15% to success.",
-                ["FI.DESC_INDOOR_WARMTH"]  = "Extra warmth from fire indoors (stoves, fireplaces).\n0 = no change | 5 = +5\u00b0C.",
-                ["FI.DESC_OUTDOOR_WARMTH"] = "Extra warmth from fire outdoors (campfires).\n0 = no change | 3 = +3\u00b0C.",
+                ["FI.DESC_INDOOR_WARMTH"]  = "Extra warmth from fire indoors (stoves, fireplaces).\n0 = no change | 5 = +5\u00b0C while near a burning fire.",
+                ["FI.DESC_OUTDOOR_WARMTH"] = "Extra warmth from fire outdoors (campfires).\n0 = no change | 3 = +3\u00b0C while near a burning fire.",
             }
         };
 

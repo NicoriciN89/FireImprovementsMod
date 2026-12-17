@@ -60,7 +60,6 @@ namespace FireImprovementsMod
         protected override void OnConfirm()
         {
             base.OnConfirm();  // saves settings to disk
-            Core.ApplyFireManagerWarmth();
             Core.ApplyMaxFireDuration();
         }
 

@@ -1,5 +1,33 @@
 # Changelog — Fire Improvements Mod
 
+## v1.2.7 — Wind and warmth fixes (2026-12-17)
+
+### Bug fixes
+- **Wind resistance between 1% and 99% had almost no effect** — the game checks the wind every
+  frame and the mod rolled the dice every frame, so the fire still went out almost at once.
+  Each fire now gets one roll per gust of wind.
+- **Warmth bonus kept growing** — it was added again for every loaded scene. It no longer
+  modifies the game mode data, so it cannot accumulate.
+- **Warmth bonus was a temperature floor, not a bonus** — the configured degrees are now really
+  added to the air temperature near a burning fire, in every difficulty and in Custom mode.
+- **0 did not restore vanilla** — warmth 0 left a 0°C floor on Stalker, Interloper and Misery,
+  and max fire duration 0 could keep the previous value after a scene change.
+- **Max fire duration was not applied in some bunkers** (`PrepperCache…Empty` scenes).
+
+### Balance note
+- On Stalker, Interloper and Misery the old version guaranteed an above-zero temperature next to
+  any fire. Now only the configured bonus is added, so fires in extreme cold are less generous.
+
+---
+
+## v1.2.6 (2026-06-12)
+
+### Bug fixes
+- Max fire duration and warmth bonuses were not applied in locations without a `_SANDBOX` scene
+  (e.g. `CoastalHouseB`).
+
+---
+
 ## v1.2.5 — Bug fixes (2026-05-31)
 
 ### Bug fixes

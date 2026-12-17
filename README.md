@@ -4,22 +4,22 @@ A MelonLoader mod for **The Long Dark** that makes fires more powerful and confi
 
 ![Mod Settings](screenshot.png)
 
-All settings are adjustable in-game via the **Mod Settings** menu (no restart required).
+All settings are adjustable in-game via the **Mod Settings** menu (no restart required; the burn duration multiplier applies after reloading a save or changing location).
 
 ## Features
 
 | Setting | Default | Range | Description |
 |---|---|---|---|
 | Burn Duration Multiplier | ×1.5 | ×1.0 – ×3.0 | Multiplies how long all fuel burns (firewood, coal, cedar logs, etc.) |
-| Max Fire Duration | 24 h | 0 – 200 h | Maximum possible burn time before a fire dies out (vanilla = 12 h) |
-| Wind Resistance | 50 % | 0 – 100 % | Chance that wind **doesn't** extinguish the fire (100 % = wind never blows it out) |
+| Max Fire Duration | 24 h | 0 – 200 h | Maximum possible burn time before a fire dies out (0 = vanilla, 12 h) |
+| Wind Resistance | 50 % | 0 – 100 % | Chance that a fire survives a gust of wind; rolled once per gust (100 % = wind never blows it out) |
 | Fire Start Bonus | +10 % | 0 – 50 % | Flat bonus added to fire-start success probability |
-| Indoor Warmth Bonus | +3 °C | 0 – 15 °C | Added to the minimum indoor air temperature provided by fire |
-| Outdoor Warmth Bonus | +2 °C | 0 – 10 °C | Added to the minimum outdoor air temperature provided by fire |
+| Indoor Warmth Bonus | +3 °C | 0 – 15 °C | Added to the air temperature indoors while near a burning fire |
+| Outdoor Warmth Bonus | +2 °C | 0 – 10 °C | Added to the air temperature outdoors while near a burning fire |
 
 ## Requirements
 
-- [The Long Dark](https://store.steampowered.com/app/305620/) (tested on v2.55)
+- [The Long Dark](https://store.steampowered.com/app/305620/) (built against v2.61)
 - [MelonLoader](https://github.com/LavaGang/MelonLoader) v0.7.2+
 - [ModSettings](https://github.com/DigitalzombieTLD/ModSettings) 
 
@@ -41,10 +41,14 @@ The DLL is automatically copied to `Mods\` after a successful build.
 ## How It Works
 
 - **Burn duration** — patches `GearItem.Awake` to multiply `FuelSourceItem.m_BurnDurationHours` on every item instance.
-- **Max fire duration** — sets `FireManager.m_MaxDurationHoursOfFire` when a playable scene loads.
-- **Wind resistance** — prefix-patches `Fire.FireShouldBlowOutFromWind`, short-circuits with `false` based on a random roll.
+- **Max fire duration** — sets `FireManager.m_MaxDurationHoursOfFire` after every scene load.
+- **Wind resistance** — postfix-patches `Fire.FireShouldBlowOutFromWind` (called by the game every frame) and rolls once per fire per gust.
 - **Fire start bonus** — postfix-patches `FireManager.CalculateFireStartSuccess`, clamps result to [0, 100].
-- **Warmth bonuses** — adds offsets to `ExperienceMode.m_MinAirTemperatureFromFireIndoors/Outdoors`.
+- **Warmth bonuses** — postfix-patches `Weather.CalculateCurrentTemperature` and adds the bonus when the player is in range of a burning fire.
+
+## Notes
+
+- The trader counts fuel by burn hours, so the burn duration multiplier also lowers the amount of fuel needed for trades.
 
 ## Languages
 

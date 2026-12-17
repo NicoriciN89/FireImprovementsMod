@@ -6,4 +6,4 @@
 // The working approach is in Core.ApplyMaxFireDuration():
 //   fm.m_MaxDurationHoursOfFire = maxHours;
 // This calls the Il2Cpp property setter which writes directly to native memory.
-// The setter is called in OnSceneWasInitialized for every playable scene.
+// It is applied after every scene load, as soon as FireManager exists.
