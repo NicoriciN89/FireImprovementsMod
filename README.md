@@ -4,7 +4,7 @@ A MelonLoader mod for **The Long Dark** that makes fires more powerful and confi
 
 ![Mod Settings](screenshot.png)
 
-All settings are adjustable in-game via the **Mod Settings** menu (no restart required; the burn duration multiplier applies after reloading a save or changing location).
+All settings are adjustable in-game via the **Mod Settings** menu (no restart required).
 
 ## Features
 
@@ -40,7 +40,7 @@ The DLL is automatically copied to `Mods\` after a successful build.
 
 ## How It Works
 
-- **Burn duration** — patches `GearItem.Awake` to multiply `FuelSourceItem.m_BurnDurationHours` on every item instance.
+- **Burn duration** — patches `GearItem.Awake` to multiply `FuelSourceItem.m_BurnDurationHours` on every item instance; confirming the settings updates the items already loaded.
 - **Max fire duration** — sets `FireManager.m_MaxDurationHoursOfFire` after every scene load.
 - **Wind resistance** — postfix-patches `Fire.FireShouldBlowOutFromWind` (called by the game every frame) and rolls once per fire per gust.
 - **Fire start bonus** — postfix-patches `FireManager.CalculateFireStartSuccess`, clamps result to [0, 100].

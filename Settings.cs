@@ -61,6 +61,7 @@ namespace FireImprovementsMod
         {
             base.OnConfirm();  // saves settings to disk
             Core.ApplyMaxFireDuration();
+            Patches.FuelDurationPatch.ApplyToLoaded();
         }
 
         public static void OnLoad()

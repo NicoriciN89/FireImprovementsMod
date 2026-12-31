@@ -1,5 +1,14 @@
 # Changelog — Fire Improvements Mod
 
+## v1.2.8 — Burn duration applies at once (2026-12-31)
+
+### Bug fixes
+- **Burn duration multiplier ignored fuel that was already loaded** — after changing it, the fuel in
+  the backpack, in containers and on the ground kept the old burn time until a save was reloaded or
+  the location changed. It now changes as soon as the settings are confirmed.
+
+---
+
 ## v1.2.7 — Wind and warmth fixes (2026-12-17)
 
 ### Bug fixes
